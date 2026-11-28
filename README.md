@@ -25,8 +25,10 @@ can find, then compresses that form as hard as zlib allows:
 
 Everything is deterministic (no clock, no randomness) and uses Node 22
 built-ins only, plus a from-scratch optimal-parse deflate
-(`zopfli_lite.mjs`). On the practice set it scores **715,658**, against
-the house baseline fixed-paeth's 420,399 (zlib level 9 alone: 705,542).
+(`zopfli_lite.mjs`, hash chains of 8192). On the practice set it scores
+**718,498**, against the house baseline fixed-paeth's 420,399 (zlib
+level 9 alone: 705,542; custom deflate with chains of 4096: 715,658).
+Single-CPU runtime is about 49 s of the 60 s wall.
 
 ## Run
 

@@ -442,7 +442,10 @@ function encodeImage(rgba: Uint8Array, width: number, height: number): Uint8Arra
       consider(cand, new Uint8Array(zlib.buffer, zlib.byteOffset, zlib.length));
     }
   }
-  consider(top[0], deflateCustom(top[0].data));
+  // chain 8192 (up from the 4096 default): longer hash-chain searches find
+  // a few more matches on these screenshots (~+700 practice points).
+  // Measured single-CPU total stays well under the 60 s wall.
+  consider(top[0], deflateCustom(top[0].data, { chain: 8192 }));
   return best as Uint8Array;
 }
 
